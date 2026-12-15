@@ -1,0 +1,45 @@
+@baseUrl = http://localhost:5000
+@taskId = REPLACE_WITH_TASK_ID
+
+### Health check
+GET {{baseUrl}}/
+
+### CREATE
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Complete REST API assignment",
+  "description": "Build and test task endpoints",
+  "isCompleted": false,
+  "dueDate": "2026-12-20T12:00:00.000Z"
+}
+
+### READ ALL
+GET {{baseUrl}}/api/tasks
+
+### READ FILTERED
+GET {{baseUrl}}/api/tasks?completed=true
+
+### READ ONE
+GET {{baseUrl}}/api/tasks/{{taskId}}
+
+### UPDATE (PUT)
+PUT {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Complete and submit REST API assignment",
+  "isCompleted": true
+}
+
+### PARTIAL UPDATE (PATCH)
+PATCH {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "description": "Updated description"
+}
+
+### DELETE
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
